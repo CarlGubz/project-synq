@@ -1,4 +1,5 @@
-import { people, ME_COLOR, ME_INITIAL } from '@/data/seed';
+import { people, ME_COLOR } from '@/data/seed';
+import { initialOf, useAuth } from '@/store/useAuth';
 import type { PersonId } from '@/types';
 
 interface AvatarProps {
@@ -9,16 +10,17 @@ interface AvatarProps {
 }
 
 export function Avatar({ who, size, fontSize }: AvatarProps) {
+  const me = useAuth((s) => s.user);
   const isMe = who === 'me';
   const p = isMe ? null : people[who];
   const style: React.CSSProperties = {
-    background: isMe ? ME_COLOR : p?.color ?? '#8C8698',
+    background: isMe ? me?.color ?? ME_COLOR : p?.color ?? '#8C8698',
     ...(size ? { width: size, height: size } : {}),
     ...(fontSize ? { fontSize } : {}),
   };
   return (
     <span className="av" style={style} aria-hidden="true">
-      {isMe ? ME_INITIAL : p?.init ?? '?'}
+      {isMe ? (me ? initialOf(me.name) : '?') : p?.init ?? '?'}
     </span>
   );
 }

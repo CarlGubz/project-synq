@@ -2,8 +2,11 @@ import { useNavigate } from 'react-router-dom';
 import { quickActs } from '@/data/seed';
 import { Avatar, AvatarStack, Button, Card, ChevronRight, Chip, Pill } from '@/components/ui';
 import { ThemeButton } from '@/components/layout/ThemeButton';
+import { useAuth } from '@/store/useAuth';
 import { useStore } from '@/store/useStore';
 import type { PlanPhase } from '@/types';
+
+const today = new Date().toLocaleDateString('en-PH', { weekday: 'long', day: 'numeric', month: 'long' });
 
 const phaseLabel: Record<PlanPhase, string> = { before: 'Coming up', live: 'Happening now', memory: 'Memory' };
 
@@ -12,6 +15,7 @@ export function HomePage() {
   const plans = useStore((s) => s.plans);
   const albums = useStore((s) => s.albums);
   const confirmed = useStore((s) => s.confirmed);
+  const user = useAuth((s) => s.user);
   const { startQuick, setPlanStep } = useStore.getState();
 
   const makePlan = () => {
@@ -23,10 +27,15 @@ export function HomePage() {
     <div className="stack">
       <div className="row between">
         <div>
-          <div className="sub">Sunday 27 September</div>
-          <h1>Hi, Danica</h1>
+          <div className="sub">{today}</div>
+          <h1>Hi, {user?.name}</h1>
         </div>
-        <ThemeButton />
+        <div className="row">
+          <ThemeButton />
+          <Button small variant="ghost" onClick={() => useAuth.getState().logout()}>
+            Log out
+          </Button>
+        </div>
       </div>
 
       {plans.map((pl) => {

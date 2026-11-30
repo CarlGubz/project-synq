@@ -9,7 +9,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    // When the FastAPI backend exists, proxy API calls to it during dev:
-    // proxy: { '/api': 'http://localhost:8000' },
+    // FastAPI backend (see ../backend): proxy API calls to it during dev.
+    proxy: { '/api': 'http://localhost:8000' },
   },
 });

@@ -2,7 +2,6 @@ import type { Album, Group, Interval, Occasion, Person, PersonId, Plan, Venue, F
 import { samplePhoto } from '@/lib/samplePhoto';
 
 export const ME_COLOR = '#6B4C9A';
-export const ME_INITIAL = 'D';
 
 export const people: Record<PersonId, Person> = {
   natalie: { name: 'Natalie', init: 'N', color: '#B2466C' },

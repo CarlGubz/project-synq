@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { avail, myBlocks, people, ME_COLOR } from '@/data/seed';
+import { useAuth } from '@/store/useAuth';
 import { Avatar, Card, Chip, Pill } from '@/components/ui';
 import { overlap } from '@/lib/availability';
 import { DAYS_IN_MONTH, DAY_NAMES, TODAY, formatHour, weekday } from '@/lib/time';
@@ -13,6 +14,7 @@ const y = (h: number) => (h - H0) * PX;
 export function DayView({ selected }: { selected: string[] }) {
   const navigate = useNavigate();
   const plans = useStore((s) => s.plans);
+  const myColor = useAuth((s) => s.user?.color) ?? ME_COLOR;
   const date = useStore((s) => s.calDate);
   const { setCalDate, planFromCalendar } = useStore.getState();
 
@@ -75,7 +77,7 @@ export function DayView({ selected }: { selected: string[] }) {
         </div>
         <div className="lanes" style={{ gridTemplateColumns: `repeat(${lanes.length}, minmax(0, 1fr))` }}>
           {lanes.map((k) => {
-            const col = k === 'me' ? ME_COLOR : people[k].color;
+            const col = k === 'me' ? myColor : people[k].color;
             return (
               <div key={k} className="lane" style={{ height: (H1 - H0) * PX }}>
                 {avail[k][day].map(([a, b]) => (

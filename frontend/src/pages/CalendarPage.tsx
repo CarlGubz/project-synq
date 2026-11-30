@@ -1,4 +1,5 @@
 import { calendarPeople, people, ME_COLOR } from '@/data/seed';
+import { useAuth } from '@/store/useAuth';
 import { Chip, Segmented } from '@/components/ui';
 import { DayView } from '@/features/calendar/DayView';
 import { MonthView } from '@/features/calendar/MonthView';
@@ -12,6 +13,7 @@ const modeOptions: { value: CalMode; label: string }[] = [
 ];
 
 export function CalendarPage() {
+  const myColor = useAuth((s) => s.user?.color) ?? ME_COLOR;
   const calMode = useStore((s) => s.calMode);
   const calSel = useStore((s) => s.calSel);
   const { setCalMode, toggleCalPerson } = useStore.getState();
@@ -25,7 +27,7 @@ export function CalendarPage() {
       </div>
       <Segmented label="Calendar view" options={modeOptions} value={calMode} onChange={setCalMode} />
       <div className="chips" style={{ gap: 6 }}>
-        <span className="pill" style={{ background: ME_COLOR, color: '#fff' }}>
+        <span className="pill" style={{ background: myColor, color: '#fff' }}>
           You
         </span>
         {calendarPeople.map((k) => (
